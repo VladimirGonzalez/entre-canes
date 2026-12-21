@@ -41,6 +41,13 @@ export const SOCIAL = {
     process.env.NEXT_PUBLIC_TIKTOK || "https://tiktok.com/@dog._._.school",
 };
 
+// Crédito de desarrollo que se muestra al pie del footer.
+export const DEVELOPER = {
+  name: "PotenciApp",
+  url: "https://www.potenciapp.com/?utm_source=entrecanes&utm_medium=footer",
+  logo: "/potenciapp-wordmark.png",
+};
+
 // Peluquería canina tiene su propio WhatsApp: los turnos de baño y corte
 // no llegan al mismo número que las consultas de adiestramiento.
 export const GROOMING_CONTACT = {

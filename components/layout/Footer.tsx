@@ -4,6 +4,7 @@ import { Instagram, Facebook, Mail, Phone, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import {
   CONTACT,
+  DEVELOPER,
   SITE,
   SOCIAL,
   buildWhatsAppLink,
@@ -19,7 +20,12 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-auto border-t border-brand-line bg-white">
-      <Container size="wide" className="py-14 sm:py-16">
+      {/* Abajo de lg, el margen inferior deja lugar para la barra fija (StickyMobileCTA)
+          y, en celular, para el globito de WhatsAppFloat: si no, tapan el crédito */}
+      <Container
+        size="wide"
+        className="pb-[calc(9rem+env(safe-area-inset-bottom))] pt-14 sm:pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:pt-16 lg:pb-16"
+      >
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand column */}
           <div className="lg:col-span-5">
@@ -262,7 +268,26 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-8 flex flex-col gap-4 border-t border-brand-line pt-6 text-xs text-brand-mist sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+          {/* El crédito va a la izquierda: el botón flotante de WhatsApp tapa la derecha */}
+          <div className="flex flex-col items-start gap-4 sm:gap-2 lg:flex-row lg:items-center lg:gap-6">
+            <p>© {year} {SITE.name}. Todos los derechos reservados.</p>
+            <a
+              href={DEVELOPER.url}
+              target="_blank"
+              rel="noopener"
+              className="-my-2 inline-flex items-center gap-2 py-2 text-brand-slate transition-colors hover:text-brand-ink"
+            >
+              Desarrollado por
+              <Image
+                src={DEVELOPER.logo}
+                alt={DEVELOPER.name}
+                width={114}
+                height={16}
+                className="h-4 w-auto"
+              />
+              <span className="sr-only">(se abre en una pestaña nueva)</span>
+            </a>
+          </div>
           <p>
             Hecho con foco en perros felices y dueños tranquilos.
           </p>
