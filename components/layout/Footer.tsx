@@ -28,7 +28,7 @@ export function Footer() {
       >
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand column */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-brand-line">
                 <Image
@@ -83,7 +83,7 @@ export function Footer() {
                 href="https://avsab.org/wp-content/uploads/2021/08/AVSAB-Humane-Dog-Training-Position-Statement-2021.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-all underline decoration-brand-line underline-offset-2 transition-colors hover:text-brand-ink hover:decoration-brand-ink"
+                className="break-words underline decoration-brand-line underline-offset-2 transition-colors hover:text-brand-ink hover:decoration-brand-ink"
               >
                 AVSAB Humane Dog Training Position Statement (PDF)
               </a>
@@ -195,7 +195,7 @@ export function Footer() {
           </div>
 
           {/* Contacto directo */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-brand-mist">
               Contacto
             </h4>
