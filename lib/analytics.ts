@@ -29,6 +29,7 @@ export type EventName =
   | "gic_view"
   | "faq_open"
   | "tienda_producto_click"
+  | "infoproducto_checkout"
   | "quiz_cta_click"
   | "quiz_open"
   | "quiz_step"
@@ -40,6 +41,7 @@ const META_EVENT_MAP: Partial<Record<EventName, string>> = {
   cta_reservar_click: "Lead",
   form_submit: "Lead",
   tienda_producto_click: "ViewContent",
+  infoproducto_checkout: "InitiateCheckout",
   quiz_completed: "Lead",
   quiz_whatsapp_click: "Contact",
 };

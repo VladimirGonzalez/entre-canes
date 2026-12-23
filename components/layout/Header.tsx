@@ -68,7 +68,7 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-brand-ink"
+            className="flex shrink-0 items-center gap-2.5 text-brand-ink"
             aria-label="Entre Canes — Inicio"
           >
             <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-brand-line">
@@ -92,7 +92,7 @@ export function Header() {
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 lg:flex">
+          <nav className="hidden items-center lg:flex xl:gap-1">
             {NAVIGATION.map((item) =>
               item.children ? (
                 <DesktopDropdown key={item.href} item={item} pathname={pathname} />
@@ -108,7 +108,7 @@ export function Header() {
               source="header"
               variant="amber"
               size="sm"
-              className="hidden sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap sm:inline-flex"
             >
               Diagnóstico gratis
             </QuizCTA>
@@ -204,7 +204,7 @@ function DesktopLink({
     <Link
       href={item.href}
       className={cn(
-        "rounded-full px-3 py-2 text-sm font-medium transition-colors",
+        "whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3",
         active ? "text-brand-ink" : "text-brand-slate hover:text-brand-ink"
       )}
     >
@@ -250,7 +250,7 @@ function DesktopDropdown({
         href={item.href}
         onClick={() => setIsOpen(false)}
         className={cn(
-          "flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-colors",
+          "flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3",
           active ? "text-brand-ink" : "text-brand-slate hover:text-brand-ink"
         )}
         aria-haspopup="menu"

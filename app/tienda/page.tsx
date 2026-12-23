@@ -6,7 +6,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Button } from "@/components/ui/Button";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import { Infoproductos } from "@/components/sections/Infoproductos";
 import { PRODUCTS, buildWhatsAppLink } from "@/lib/constants";
+import { INFOPRODUCTOS } from "@/lib/infoproductos";
 import { formatPrice } from "@/lib/utils";
 import { agendaMonth } from "@/lib/agenda";
 
@@ -32,8 +34,13 @@ const PERKS = [
   },
   {
     icon: ShoppingBag,
-    title: "Compra por WhatsApp",
-    copy: "Te asesoramos antes de comprar. Sin checkout frío: persona real al otro lado.",
+    // Con infoproductos a la venta, "sin checkout" ya no aplica a todo.
+    title: INFOPRODUCTOS.length
+      ? "Accesorios por WhatsApp"
+      : "Compra por WhatsApp",
+    copy: INFOPRODUCTOS.length
+      ? "Te asesoramos antes de comprar: persona real al otro lado."
+      : "Te asesoramos antes de comprar. Sin checkout frío: persona real al otro lado.",
   },
 ];
 
@@ -82,6 +89,8 @@ export default function TiendaPage() {
           </div>
         </Container>
       </section>
+
+      <Infoproductos />
 
       {/* Products grid */}
       <section className="section">

@@ -140,6 +140,7 @@ const ALL_NAVIGATION: NavItem[] = [
     ],
   },
   { label: "Resultados", href: "/resultados" },
+  { label: "Blog", href: "/blog" },
   { label: "Zonas", href: "/zonas" },
   { label: "Tienda", href: "/tienda" },
   { label: "Nosotros", href: "/sobre-nosotros" },
