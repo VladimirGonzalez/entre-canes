@@ -182,6 +182,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="text-brand-slate transition-colors hover:text-brand-ink">
+                  Blog: planes gratis
+                </Link>
+              </li>
+              <li>
                 <Link href="/zonas" className="text-brand-slate transition-colors hover:text-brand-ink">
                   Zonas de cobertura
                 </Link>

@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE, GIC_ENABLED } from "@/lib/constants";
 import { ZONAS } from "@/lib/zonas";
+import { PLANES } from "@/lib/blog";
 
-const isZonePage = (path: string) =>
-  path.startsWith("/zonas/") || path.startsWith("/peluqueria/");
+const isDetailPage = (path: string) =>
+  path.startsWith("/zonas/") ||
+  path.startsWith("/peluqueria/") ||
+  path.startsWith("/blog/");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
@@ -17,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resultados",
     "/contacto",
     "/zonas",
+    "/blog",
+    ...PLANES.map((p) => `/blog/${p.slug}`),
     ...ZONAS.map((z) => `/zonas/${z.slug}`),
     ...ZONAS.map((z) => `/peluqueria/${z.slug}`),
   ];
@@ -24,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((path) => ({
     url: `${base}${path}`,
     lastModified: now,
-    changeFrequency: isZonePage(path) ? "monthly" : "weekly",
-    priority: path === "" ? 1 : isZonePage(path) ? 0.7 : 0.8,
+    changeFrequency: isDetailPage(path) ? "monthly" : "weekly",
+    priority: path === "" ? 1 : isDetailPage(path) ? 0.7 : 0.8,
   }));
 }

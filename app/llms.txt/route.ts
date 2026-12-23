@@ -13,6 +13,7 @@ import {
   SOCIAL,
 } from "@/lib/constants";
 import { ZONAS } from "@/lib/zonas";
+import { PLANES } from "@/lib/blog";
 import { GROOMING, GROOMING_FAQ, ZONAS_LISTA } from "@/lib/peluqueria";
 
 export const dynamic = "force-static";
@@ -59,6 +60,10 @@ export function GET() {
     ...ZONAS.map(
       (z) => `- [Adiestramiento canino en ${z.name}](${u}/zonas/${z.slug})`
     ),
+    "",
+    "## Blog: planes gratis por caso, 100% en positivo",
+    "",
+    ...PLANES.map((p) => `- [${p.title}](${u}/blog/${p.slug}): ${p.resumen}`),
     "",
     "## Preguntas frecuentes: adiestramiento",
     "",
