@@ -24,10 +24,9 @@ export const CACHORROS: Plan[] = [
     ],
     etapas: [
       {
-        titulo: "Llegar y aterrizar",
+        titulo: "Llegada a su nuevo hogar",
         cuando: "Días 1 y 2",
         pasos: [
-          "Mostrale primero un solo ambiente. Una casa entera es demasiado para el primer día.",
           "Sentate en el piso y dejá que se acerque él. Si se va a dormir a otro lado, está perfecto.",
           "Postergá las visitas. Ya va a haber tiempo de presentarlo.",
           "De noche, poné su cama al lado de la tuya para que te huela y te escuche.",
@@ -35,13 +34,13 @@ export const CACHORROS: Plan[] = [
         listo: "Come, duerme profundo en algún momento del día y se acerca a buscarte.",
       },
       {
-        titulo: "Una rutina que se pueda adivinar",
+        titulo: "Predecir la rutina del cachorro",
         cuando: "Días 3 a 5",
         pasos: [
           "Repetí siempre el mismo orden: se despierta, va al sector del pis, come, juega un ratito, duerme.",
           "Cada vez que haga pis en su lugar, festejalo con voz suave y un bocadito.",
           "Decí su nombre y dale algo rico cuando te mire. Cinco veces, dos o tres veces por día.",
-          "Tocalo con cariño en orejas, patas y panza, de a segundos y con premio. Si se aparta, frená ahí.",
+          "Acaricialo despacio y sin movimientos bruscos que lo puedan asustar. Recordá que está en plena adaptación y todavía no te conoce.",
         ],
         listo: "Mira cuando escucha su nombre y empieza a ir solo hacia su cama o su sector.",
       },
@@ -86,8 +85,7 @@ export const CACHORROS: Plan[] = [
     ],
     necesitas: [
       "Premios muy chiquitos siempre a mano, cerca de la puerta",
-      "Limpiador enzimático, que saca el olor de verdad",
-      "Pañales o una bandeja, si todavía no puede salir",
+      "Una bandeja, si todavía no puede salir",
       "Una libreta o el celular para anotar horarios",
     ],
     etapas: [
@@ -117,9 +115,8 @@ export const CACHORROS: Plan[] = [
         titulo: "Dar más espacio y más tiempo",
         cuando: "Semanas 4 a 6",
         pasos: [
-          "Abrí un ambiente nuevo por vez y visitalo con él los primeros días.",
-          "Estirá los horarios de a 15 o 20 minutos.",
-          "Si usás pañales y ya puede salir, acercalos de a poco a la puerta hasta que el lugar sea la calle.",
+          "Premialo cuando hace pis y caca en la calle.",
+          "Recordá que olfatear en la calle lo ayuda a relajarse y a hacer mejor sus necesidades.",
         ],
         listo: "Te avisa o espera en la puerta, y los accidentes son la excepción.",
       },
@@ -145,7 +142,7 @@ export const CACHORROS: Plan[] = [
     categoria: "cachorros",
     duracion: "3 a 5 semanas",
     teEntendemos: [
-      "Tenés los brazos llenos de rayones, los chicos ya no quieren bajar los pies del sillón y alguien te dijo que “si no lo cortás ahora, va a ser agresivo”. Es para asustarse, y encima duele.",
+      "Tenés los brazos llenos de rayones y los chicos ya no quieren bajar los pies del sillón.",
       "Respirá: morder en esta etapa es tan normal como que un bebé se lleve todo a la boca. No te salió un perro malo. Te tocó un cachorro que explora con lo que tiene.",
     ],
     quePasa: [
@@ -184,7 +181,7 @@ export const CACHORROS: Plan[] = [
         titulo: "Jugar con pausas",
         cuando: "Semanas 3 a 5",
         pasos: [
-          "Jugá a tirar de la soga 15 segundos, quedate quieto, y cuando afloje, seguí jugando.",
+          "Jugá a tirar de la soga 15 segundos, con cuidado por sus dientes. Quedate quieto y, cuando afloje, seguí jugando.",
           "Premiá las caricias tranquilas: una mano acaricia, la otra da un bocadito.",
           "Si algún mordisco se va de fuerza, hacé una pausa corta y amable, y volvé con un juego más tranquilo.",
           "Con chicos, que tiren bocaditos al piso o jueguen con un juguete largo, siempre con un adulto al lado.",
@@ -203,7 +200,7 @@ export const CACHORROS: Plan[] = [
       },
     ],
     pediAyuda:
-      "Si gruñe con el cuerpo duro, muerde al tocarlo en un lugar puntual o cuidando comida u objetos, escribinos. Es otra situación y se trabaja distinto.",
+      "Si gruñe con el cuerpo duro, muerde al tocarlo en un lugar puntual, cuida su comida u objetos o simplemente necesitás un acompañamiento más personalizado para poder avanzar, escribinos.",
   },
   {
     slug: "socializar-cachorro",
@@ -224,7 +221,6 @@ export const CACHORROS: Plan[] = [
       "Bocaditos muy ricos y chiquitos",
       "Un bolso, mochila o tus brazos, si todavía no camina por la calle",
       "Una lista de cosas para conocer: superficies, sonidos, personas, objetos",
-      "El visto bueno de tu veterinario sobre dónde puede pisar",
     ],
     etapas: [
       {
@@ -270,7 +266,7 @@ export const CACHORROS: Plan[] = [
       },
     ],
     pediAyuda:
-      "Si se asusta de casi todo, tarda mucho en recuperarse o no puede comer en la calle, no lo expongas más: escribinos y armamos un plan a su medida.",
+      "Si se asusta de casi todo, tarda mucho en recuperarse, no puede comer en la calle o simplemente sentís que no te están saliendo los ejercicios, no lo expongas más: escribinos y armamos un plan a su medida.",
   },
   {
     slug: "cachorro-llora-de-noche",
@@ -337,7 +333,7 @@ export const CACHORROS: Plan[] = [
       },
     ],
     pediAyuda:
-      "Si llora con dolor, tiene diarrea o de día tampoco puede quedarse ni un segundo sin vos, consultanos o hablá con tu veterinario.",
+      "Si sentís que los pasos no van como te gustaría, no puede quedarse ni un segundo solo o simplemente necesitás un plan más personalizado, escribinos.",
   },
   {
     slug: "acostumbrar-cachorro-a-quedarse-solo",
