@@ -333,7 +333,7 @@ export const CACHORROS: Plan[] = [
       },
     ],
     pediAyuda:
-      "Si sentís que los pasos no van como te gustaría, no puede quedarse ni un segundo solo o simplemente necesitás un plan más personalizado, escribinos.",
+      "Si sentís que los pasos no van como te gustaría, no puede quedarse ni un segundo solo o simplemente necesitás un plan más personalizado, escribinos. Si llora con dolor o tiene diarrea, hablá con tu veterinario.",
   },
   {
     slug: "acostumbrar-cachorro-a-quedarse-solo",
