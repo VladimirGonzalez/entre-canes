@@ -15,6 +15,7 @@ import {
   GIC_ENABLED,
 } from "@/lib/constants";
 import { ZONAS } from "@/lib/zonas";
+import { CAMPANA } from "@/lib/campana";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -174,6 +175,11 @@ export function Footer() {
               <li>
                 <Link href="/sobre-nosotros" className="text-brand-slate transition-colors hover:text-brand-ink">
                   Sobre nosotros
+                </Link>
+              </li>
+              <li>
+                <Link href={CAMPANA.path} className="text-brand-slate transition-colors hover:text-brand-ink">
+                  {CAMPANA.name}
                 </Link>
               </li>
               <li>

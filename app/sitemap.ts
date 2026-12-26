@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE, GIC_ENABLED } from "@/lib/constants";
 import { ZONAS } from "@/lib/zonas";
 import { PLANES } from "@/lib/blog";
+import { CAMPANA } from "@/lib/campana";
 
 const isDetailPage = (path: string) =>
   path.startsWith("/zonas/") ||
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/peluqueria",
     ...(GIC_ENABLED ? ["/gic"] : []),
     "/tienda",
+    CAMPANA.path,
     "/sobre-nosotros",
     "/resultados",
     "/contacto",

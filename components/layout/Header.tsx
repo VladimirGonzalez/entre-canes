@@ -25,12 +25,14 @@ import {
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { groomingMessageForPath } from "@/lib/peluqueria";
+import { campanaWhatsAppLink, isCampanaPath } from "@/lib/campana";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const groomingMessage = groomingMessageForPath(pathname);
+  const campana = isCampanaPath(pathname);
 
   useEffect(() => {
     setOpen(false);
@@ -162,7 +164,9 @@ export function Header() {
                 </QuizCTA>
                 <Button
                   href={
-                    groomingMessage
+                    campana
+                      ? campanaWhatsAppLink()
+                      : groomingMessage
                       ? buildGroomingWhatsAppLink(groomingMessage)
                       : buildWhatsAppLink(WHATSAPP_MESSAGES.default)
                   }
@@ -171,7 +175,9 @@ export function Header() {
                   fullWidth
                   onClick={() =>
                     trackEvent("cta_whatsapp_click", {
-                      source: groomingMessage
+                      source: campana
+                        ? "mobile-menu-campana"
+                        : groomingMessage
                         ? "mobile-menu-peluqueria"
                         : "mobile-menu",
                     })

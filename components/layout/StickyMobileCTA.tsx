@@ -11,6 +11,7 @@ import {
 import { QuizCTA } from "@/components/ui/QuizCTA";
 import { trackEvent } from "@/lib/analytics";
 import { groomingMessageForPath } from "@/lib/peluqueria";
+import { isCampanaPath } from "@/lib/campana";
 
 /**
  * Sticky bar mobile-only. Aparece al pasar el primer viewport y empuja
@@ -19,7 +20,9 @@ import { groomingMessageForPath } from "@/lib/peluqueria";
  */
 export function StickyMobileCTA() {
   const [visible, setVisible] = useState(false);
-  const groomingMessage = groomingMessageForPath(usePathname());
+  const pathname = usePathname();
+  const groomingMessage = groomingMessageForPath(pathname);
+  const campana = isCampanaPath(pathname);
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +43,14 @@ export function StickyMobileCTA() {
     >
       <div className="border-t border-brand-line bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-md gap-2 px-3 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-          {groomingMessage ? (
+          {campana ? (
+            <a
+              href="#como-ayudar"
+              className="mr-20 flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-amber py-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-amberDark hover:text-white"
+            >
+              Quiero donar
+            </a>
+          ) : groomingMessage ? (
             // En peluquería no ofrecemos el quiz de adiestramiento:
             // un solo CTA, directo al turno.
             <a

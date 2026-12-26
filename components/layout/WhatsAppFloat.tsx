@@ -11,11 +11,14 @@ import {
 } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 import { groomingMessageForPath } from "@/lib/peluqueria";
+import { campanaWhatsAppLink, isCampanaPath } from "@/lib/campana";
 
 export function WhatsAppFloat() {
   const [showHint, setShowHint] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
-  const groomingMessage = groomingMessageForPath(usePathname());
+  const pathname = usePathname();
+  const groomingMessage = groomingMessageForPath(pathname);
+  const campana = isCampanaPath(pathname);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -47,12 +50,16 @@ export function WhatsAppFloat() {
               <X className="h-3 w-3" />
             </button>
             <p className="font-medium text-brand-ink">
-              {groomingMessage
+              {campana
+                ? "¿Querés dar una mano?"
+                : groomingMessage
                 ? "¿Le toca baño a tu perro?"
                 : "¿Necesitás ayuda con tu perro?"}
             </p>
             <p className="mt-1 text-brand-slate">
-              {groomingMessage
+              {campana
+                ? "Escribinos y coordinamos tu donación."
+                : groomingMessage
                 ? "Pedí tu turno por WhatsApp. Te pasamos el valor antes de confirmar."
                 : "Escribinos por WhatsApp. Respondemos en menos de 1 hora."}
             </p>
@@ -62,7 +69,9 @@ export function WhatsAppFloat() {
 
       <a
         href={
-          groomingMessage
+          campana
+            ? campanaWhatsAppLink()
+            : groomingMessage
             ? buildGroomingWhatsAppLink(groomingMessage)
             : buildWhatsAppLink(WHATSAPP_MESSAGES.default)
         }
@@ -70,7 +79,11 @@ export function WhatsAppFloat() {
         rel="noopener noreferrer"
         onClick={() =>
           trackEvent("cta_whatsapp_click", {
-            source: groomingMessage ? "float-peluqueria" : "float",
+            source: campana
+              ? "float-campana"
+              : groomingMessage
+              ? "float-peluqueria"
+              : "float",
           })
         }
         aria-label="Abrir WhatsApp"

@@ -1,0 +1,357 @@
+import type { Metadata } from "next";
+import { ArrowDown, HandCoins, Instagram, MessageCircle, Package, Share2 } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import {
+  CampanaAlias,
+  CampanaShareButton,
+  CampanaWhatsAppButton,
+  VideoPerros,
+  VideoTN,
+} from "@/components/sections/Campana";
+import { SITE, SOCIAL } from "@/lib/constants";
+import { CAMPANA, RIO, VIDEO_PERROS, VIDEO_TN } from "@/lib/campana";
+
+const TITLE = "Unidos por Ellos — Donaciones para las mascotas de Corrientes";
+const DESCRIPTION = `Campaña solidaria de Entre Canes por las inundaciones en Corrientes. Juntamos alimento, mantas, correas y comederos, y el ${CAMPANA.salida} los llevamos. Sumate con una donación, un aporte o compartiendo.`;
+const OG_IMAGE = {
+  url: "/campana/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Unidos por Ellos, campaña solidaria de Entre Canes por las inundaciones en Corrientes",
+};
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: CAMPANA.path },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: CAMPANA.url,
+    siteName: SITE.name,
+    title: `${CAMPANA.name} · ${SITE.name}`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${CAMPANA.name} · ${SITE.name}`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+};
+
+const metros = (m: number) => `${m.toFixed(2).replace(".", ",")} m`;
+const altura = (m: number) =>
+  `${((m - RIO.min) / (RIO.max - RIO.min)) * 100}%`;
+
+const RECORRIDO = [
+  {
+    title: "Juntamos",
+    copy: "Recibimos el alimento, las mantas y todo lo que nos acerquen, y mostramos lo que se va sumando.",
+  },
+  {
+    title: `Salimos el ${CAMPANA.salida}`,
+    copy: `Agustín viaja a ${CAMPANA.destino} con las donaciones. Es el primer viaje de la campaña.`,
+  },
+  {
+    title: "Entregamos",
+    copy: "Filmamos la entrega para que veas a dónde llegó lo que diste.",
+  },
+];
+
+const linkFuente =
+  "underline underline-offset-2 transition-colors hover:text-brand-ink";
+
+export default function UnidosPorEllosPage() {
+  return (
+    <>
+      {/* Portada */}
+      <section className="bg-brand-ink text-white">
+        <Container size="wide" className="py-12 sm:py-16 lg:py-20">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-medium text-brand-amberLight">
+                Campaña solidaria por las inundaciones en {CAMPANA.destino}
+              </p>
+              <h1 className="mt-4 text-display-2xl">{CAMPANA.name}</h1>
+              <p className="mt-6 max-w-xl text-xl leading-relaxed text-white/90 sm:text-2xl sm:leading-relaxed">
+                Mientras vos estás tranquilo en tu casa, cientos de perros están
+                luchando por sobrevivir a las inundaciones.
+              </p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
+                Estamos juntando alimento, mantas, correas y comederos. El{" "}
+                <strong className="font-semibold text-white">
+                  {CAMPANA.salida}
+                </strong>{" "}
+                Agustín sale para {CAMPANA.destino} a llevarlos.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button href="#como-ayudar" variant="amber" size="lg">
+                  Quiero ayudar
+                  <ArrowDown className="h-5 w-5" />
+                </Button>
+                <CampanaShareButton
+                  source="campana-hero"
+                  className="border-white/20 bg-white/5 text-white hover:border-white hover:bg-white/10"
+                />
+              </div>
+            </div>
+
+            <figure className="lg:col-span-5">
+              <VideoTN />
+              <figcaption className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-white/60">
+                Paso de la Patria, Corrientes.{" "}
+                <a
+                  href={VIDEO_TN.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-white"
+                >
+                  Video de TN Todo Noticias
+                </a>
+                , 26 de diciembre.
+              </figcaption>
+            </figure>
+          </div>
+        </Container>
+      </section>
+
+      {/* Qué está pasando */}
+      <section className="section bg-white">
+        <Container size="wide">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="max-w-xl text-display-lg text-brand-ink">
+                Se quedaron sin alimento, sin refugio y sin cuidados.
+              </h2>
+              <div className="mt-5 max-w-xl space-y-4 text-base leading-relaxed text-brand-slate sm:text-lg">
+                <p>
+                  En Paso de la Patria, cerca del 80% del pueblo quedó afectado
+                  por el agua y 490 familias tuvieron que dejar su casa. Con
+                  ellas, sus animales.
+                </p>
+                <p>
+                  Los rescatistas piden alimento, atención veterinaria y lugares
+                  donde alojarlos por un tiempo. Por eso, desde Entre Canes
+                  queremos hacer algo concreto.
+                </p>
+              </div>
+
+              <figure className="mt-10 max-w-xl">
+                <div className="relative h-72 border-l-2 border-brand-ink bg-brand-paper">
+                  <div
+                    className="absolute inset-x-0 bottom-0 border-t-2 border-brand-amberDark bg-brand-amber/25"
+                    style={{ height: altura(RIO.actual.m) }}
+                  />
+                  <p
+                    className="absolute inset-x-0 flex items-baseline justify-between gap-3 px-4 pb-1"
+                    style={{ bottom: altura(RIO.actual.m) }}
+                  >
+                    <span className="text-sm font-semibold text-brand-ink">
+                      {RIO.actual.label}
+                    </span>
+                    <span className="text-lg font-semibold tabular-nums text-brand-ink">
+                      {metros(RIO.actual.m)}
+                    </span>
+                  </p>
+                  {RIO.marcas.map((x) => (
+                    <p
+                      key={x.m}
+                      className="absolute inset-x-0 flex translate-y-full justify-between gap-3 border-t border-dashed border-brand-ink/50 px-4 pt-1 text-sm text-brand-ink"
+                      style={{ bottom: altura(x.m) }}
+                    >
+                      <span>{x.label}</span>
+                      <span className="tabular-nums">{metros(x.m)}</span>
+                    </p>
+                  ))}
+                </div>
+                <figcaption className="mt-3 text-xs leading-relaxed text-brand-slate">
+                  Altura del río Paraná en Paso de la Patria. Fuentes:{" "}
+                  <a
+                    href={VIDEO_TN.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkFuente}
+                  >
+                    TN
+                  </a>{" "}
+                  y{" "}
+                  <a
+                    href="https://primerapagina.info/informacion-general/corrientes--vecinos-rescatan-animales-mientras-la-crecida-desborda-las-defensas_a6b2fc81781a76202173f203f"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkFuente}
+                  >
+                    Primera Página
+                  </a>
+                  , con datos del municipio del 21 y el 23 de diciembre.
+                </figcaption>
+              </figure>
+            </div>
+
+            <figure className="lg:col-span-5">
+              <VideoPerros />
+              <figcaption className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-brand-slate">
+                Prefectura rescata en lancha a una manada de perros en Paso de la
+                Patria.{" "}
+                <a
+                  href={VIDEO_PERROS.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkFuente}
+                >
+                  Video de Prefectura Naval, publicado por Canal 26
+                </a>
+                .
+              </figcaption>
+            </figure>
+          </div>
+        </Container>
+      </section>
+
+      {/* Cómo ayudar */}
+      <section
+        id="como-ayudar"
+        className="section scroll-mt-16 border-y border-brand-line bg-brand-paper"
+      >
+        <Container size="wide">
+          <h2 className="text-display-lg text-brand-ink">
+            Y vos podés ser parte.
+          </h2>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+            <div className="flex flex-col rounded-3xl bg-brand-ink p-7 text-white sm:p-10 lg:col-span-5">
+              <Package className="h-7 w-7 text-brand-amber" />
+              <h3 className="mt-5 text-display-md">Acercá una donación</h3>
+              <ul className="mt-5 grid grid-cols-2 gap-x-6 text-base sm:text-lg">
+                {CAMPANA.necesitamos.map((n) => (
+                  <li key={n} className="border-t border-white/15 py-3">
+                    {n}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">
+                Y todo lo que pueda ayudar a estos animales. Escribinos y
+                coordinamos dónde y cuándo la recibimos.
+              </p>
+              <div className="mt-8 lg:mt-auto lg:pt-8">
+                <CampanaWhatsAppButton
+                  message="donacion"
+                  source="campana-donacion"
+                  className="w-full sm:w-auto"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                  Coordinar por WhatsApp
+                </CampanaWhatsAppButton>
+              </div>
+            </div>
+
+            <div className="flex flex-col rounded-3xl border border-brand-line bg-white p-7 lg:col-span-4">
+              <HandCoins className="h-7 w-7 text-brand-amberDark" />
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-brand-ink">
+                Hacé un aporte económico
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-brand-slate">
+                Transferí el monto que puedas. Cada aporte llega a destino.
+              </p>
+              <div className="mt-8 lg:mt-auto lg:pt-8">
+                <CampanaAlias />
+              </div>
+            </div>
+
+            <div className="flex flex-col rounded-3xl border border-brand-line bg-white p-7 lg:col-span-3">
+              <Share2 className="h-7 w-7 text-brand-amberDark" />
+              <h3 className="mt-5 text-xl font-semibold tracking-tight text-brand-ink">
+                Compartí el mensaje
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-brand-slate">
+                Si hoy no podés donar, hacé que llegue a más personas. También
+                suma.
+              </p>
+              <div className="mt-8 lg:mt-auto lg:pt-8">
+                <CampanaShareButton
+                  source="campana-compartir"
+                  label="Compartir"
+                  className="w-full"
+                />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* El recorrido */}
+      <section className="section bg-white">
+        <Container size="wide">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <blockquote className="text-display-lg text-brand-ink">
+                “Yo llevo el alimento y me encargo de hacerlo llegar.”
+              </blockquote>
+              <p className="mt-4 text-base text-brand-slate">
+                Agustín, de Entre Canes
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <p className="max-w-xl text-base leading-relaxed text-brand-slate sm:text-lg">
+                Vamos a mostrar todo el proceso, desde la recolección hasta la
+                entrega, porque queremos que sepas que cada aporte llega a
+                destino.
+              </p>
+              <ol className="mt-8 max-w-xl">
+                {RECORRIDO.map((p, i) => (
+                  <li
+                    key={p.title}
+                    className="flex gap-5 border-t border-brand-line py-5"
+                  >
+                    <span className="w-6 shrink-0 text-lg font-semibold tabular-nums text-brand-amberDark">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-brand-ink">
+                        {p.title}
+                      </h3>
+                      <p className="mt-1 text-base leading-relaxed text-brand-slate">
+                        {p.copy}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <Button
+                href={SOCIAL.instagram}
+                external
+                variant="ghost"
+                className="mt-4"
+              >
+                <Instagram className="h-4 w-4" />
+                Seguí el recorrido en Instagram
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Cierre */}
+      <section className="bg-brand-amber text-brand-ink">
+        <Container size="wide" className="py-14 sm:py-20">
+          <h2 className="max-w-3xl text-display-xl">Hoy ellos nos necesitan.</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+            Demostremos que, cuando nos unimos, podemos hacer la diferencia.
+          </p>
+          <CampanaWhatsAppButton
+            message="general"
+            source="campana-final"
+            variant="primary"
+            className="mt-8 w-full sm:w-auto"
+          >
+            <MessageCircle className="h-5 w-5" />
+            Sumarme a la campaña
+          </CampanaWhatsAppButton>
+        </Container>
+      </section>
+    </>
+  );
+}
