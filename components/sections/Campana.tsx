@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Play, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -16,6 +16,7 @@ import {
   VIDEO_TN,
   campanaWhatsAppLink,
 } from "@/lib/campana";
+import { useCuentaCampana } from "@/lib/useCuentaCampana";
 
 export function CampanaWhatsAppButton({
   message,
@@ -174,31 +175,10 @@ export function CampanaShareButton({
 const FRAME =
   "relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-3xl bg-brand-ink";
 
-/** Días que faltan para salir, contados con la fecha de Argentina. */
-function diasParaSalir() {
-  const hoy = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Argentina/Buenos_Aires",
-  }).format(new Date());
-  return Math.round(
-    (Date.parse(CAMPANA.salidaISO) - Date.parse(hoy)) / 86_400_000
-  );
-}
-
 /** Franja debajo de la portada: cuándo sale y las dos formas de ayudar. */
 export function CampanaFranja() {
-  // La página se genera una sola vez: los días se cuentan en el navegador.
-  const [dias, setDias] = useState<number | null>(null);
-  useEffect(() => setDias(diasParaSalir()), []);
+  const cuenta = useCuentaCampana();
   const { estado, copiar } = useCopiarAlias("campana-franja");
-
-  const cuenta =
-    dias === null || dias < 0
-      ? `El ${CAMPANA.salida}`
-      : dias === 0
-      ? "Hoy"
-      : dias === 1
-      ? "Falta 1 día"
-      : `Faltan ${dias} días`;
 
   return (
     <div className="grid divide-y divide-brand-ink/20 md:grid-cols-[auto_1fr_auto] md:divide-x md:divide-y-0">

@@ -12,6 +12,8 @@ import { SITE, buildWhatsAppLink } from "@/lib/constants";
 export const CAMPANA = {
   path: "/unidos-por-ellos",
   name: "Unidos por Ellos",
+  /** Novedad en la portada del inicio. En false vuelve la foto de siempre */
+  enInicio: true,
   url: `${SITE.url}/unidos-por-ellos`,
   destino: "Corrientes",
   salida: "10 de enero",
@@ -53,6 +55,8 @@ export const campanaWhatsAppLink = (
 export const VIDEO_AGUSTIN = {
   src: "/campana/agustin.mp4",
   poster: "/campana/agustin-portada.webp",
+  /** El mismo video en el canal de Entre Canes: se usa en el inicio */
+  youtubeId: "-zddkYp4X2k",
   duracion: "1:21",
 };
 

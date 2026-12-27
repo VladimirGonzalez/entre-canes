@@ -287,7 +287,10 @@ export default function UnidosPorEllosPage() {
               </div>
             </div>
 
-            <div className="flex flex-col rounded-3xl border border-brand-line bg-white p-7 lg:col-span-4">
+            <div
+              id="aporte"
+              className="flex scroll-mt-24 flex-col rounded-3xl border border-brand-line bg-white p-7 lg:col-span-4"
+            >
               <HandCoins className="h-7 w-7 text-brand-amberDark" />
               <h3 className="mt-5 text-xl font-semibold tracking-tight text-brand-ink">
                 Hacé un aporte económico

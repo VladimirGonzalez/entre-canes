@@ -13,6 +13,8 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { ServiceAreas } from "@/components/sections/ServiceAreas";
 import { FAQSection } from "@/components/sections/FAQSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
+import { CampanaBarra } from "@/components/sections/CampanaNovedad";
+import { CAMPANA } from "@/lib/campana";
 import { agendaMonth } from "@/lib/agenda";
 
 // El mes de agenda viaja en el HTML: lo regeneramos cada hora.
@@ -39,6 +41,7 @@ export default function HomePage() {
             })),
           }}
       />
+      {CAMPANA.enInicio && <CampanaBarra />}
       <Hero initialMonth={agendaMonth()} />
       <SocialProof />
       <BrandStrip />

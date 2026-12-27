@@ -11,7 +11,7 @@ import {
 } from "@/lib/constants";
 import { trackEvent } from "@/lib/analytics";
 import { groomingMessageForPath } from "@/lib/peluqueria";
-import { campanaWhatsAppLink, isCampanaPath } from "@/lib/campana";
+import { CAMPANA, campanaWhatsAppLink, isCampanaPath } from "@/lib/campana";
 
 export function WhatsAppFloat() {
   const [showHint, setShowHint] = useState(false);
@@ -19,6 +19,8 @@ export function WhatsAppFloat() {
   const pathname = usePathname();
   const groomingMessage = groomingMessageForPath(pathname);
   const campana = isCampanaPath(pathname);
+  // En el inicio, el globo espera a que pase la portada: ahí está la campaña.
+  const campanaEnPortada = pathname === "/" && CAMPANA.enInicio;
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -31,19 +33,22 @@ export function WhatsAppFloat() {
   // franja con el alias, que ya tiene su link a WhatsApp.
   const [pasoPortada, setPasoPortada] = useState(false);
   useEffect(() => {
-    if (!campana) return;
-    const medir = () => setPasoPortada(window.scrollY > window.innerHeight * 0.8);
+    if (!campana && !campanaEnPortada) return;
+    // En el celular, la portada del inicio ocupa más de una pantalla.
+    const pantallas = campanaEnPortada ? 1.5 : 0.8;
+    const medir = () =>
+      setPasoPortada(window.scrollY > window.innerHeight * pantallas);
     medir();
     window.addEventListener("scroll", medir, { passive: true });
     return () => window.removeEventListener("scroll", medir);
-  }, [campana]);
+  }, [campana, campanaEnPortada]);
 
   if (campana && !pasoPortada) return null;
 
   return (
     <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
       <AnimatePresence>
-        {showHint && !campana && (
+        {showHint && !campana && (!campanaEnPortada || pasoPortada) && (
           <motion.div
             key="hint"
             initial={{ opacity: 0, x: 12, y: 6 }}

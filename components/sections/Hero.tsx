@@ -6,6 +6,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, Star, ShieldCheck, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { DiagnosticQuiz } from "@/components/sections/DiagnosticQuiz";
+import { CampanaNovedad } from "@/components/sections/CampanaNovedad";
+import { CAMPANA } from "@/lib/campana";
+import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { useAgendaMonth } from "@/lib/useAgendaMonth";
 
@@ -174,42 +177,51 @@ export function Hero({ initialMonth = null }: { initialMonth?: string | null }) 
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative lg:col-span-5"
+            className={cn(
+              "relative lg:col-span-5",
+              CAMPANA.enInicio && "lg:self-start"
+            )}
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl border border-brand-line bg-white shadow-card">
-              <Image
-                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&q=80&auto=format&fit=crop"
-                alt="Familia caminando con su perro tranquilo en el parque, entrenado por Entre Canes"
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="object-cover"
-              />
-              <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/20 bg-brand-ink/85 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-amber opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-amber" />
-                </span>
-                Sesiones esta semana
-              </div>
-            </div>
+            {CAMPANA.enInicio ? (
+              <CampanaNovedad />
+            ) : (
+              <>
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-4xl border border-brand-line bg-white shadow-card">
+                  <Image
+                    src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1200&q=80&auto=format&fit=crop"
+                    alt="Familia caminando con su perro tranquilo en el parque, entrenado por Entre Canes"
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 40vw, 90vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/20 bg-brand-ink/85 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-amber opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-amber" />
+                    </span>
+                    Sesiones esta semana
+                  </div>
+                </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="absolute -left-6 bottom-12 hidden w-64 rounded-2xl border border-brand-line bg-white p-4 shadow-card md:block"
-            >
-              <div className="flex items-center gap-1 text-brand-amber">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                ))}
-              </div>
-              <p className="mt-2 text-sm leading-snug text-brand-ink">
-                &ldquo;En 6 semanas Luna dejo de tirar de la correa. Recupere las tardes con ella.&rdquo;
-              </p>
-              <p className="mt-2 text-xs text-brand-slate">— Maria, dueña de Luna</p>
-            </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.7 }}
+                  className="absolute -left-6 bottom-12 hidden w-64 rounded-2xl border border-brand-line bg-white p-4 shadow-card md:block"
+                >
+                  <div className="flex items-center gap-1 text-brand-amber">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    ))}
+                  </div>
+                  <p className="mt-2 text-sm leading-snug text-brand-ink">
+                    &ldquo;En 6 semanas Luna dejo de tirar de la correa. Recupere las tardes con ella.&rdquo;
+                  </p>
+                  <p className="mt-2 text-xs text-brand-slate">— Maria, dueña de Luna</p>
+                </motion.div>
+              </>
+            )}
           </motion.div>
         </div>
       </Container>

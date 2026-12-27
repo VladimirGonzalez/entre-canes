@@ -31,6 +31,7 @@ export type EventName =
   | "tienda_producto_click"
   | "infoproducto_checkout"
   | "campana_alias_copiado"
+  | "campana_inicio_click"
   | "campana_compartir"
   | "campana_video_play"
   | "quiz_cta_click"
