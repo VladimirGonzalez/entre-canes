@@ -25,7 +25,7 @@ export function CampanaWhatsAppButton({
   message: keyof typeof CAMPANA_MESSAGES;
   source: string;
   children: ReactNode;
-  variant?: "whatsapp" | "amber" | "primary";
+  variant?: "whatsapp" | "amber" | "primary" | "ghost";
   className?: string;
 }) {
   return (

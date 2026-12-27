@@ -20,7 +20,7 @@ export const CAMPANA = {
     titular: "Agustín Ángel Fernández",
     cuit: "20-42567535-5",
   },
-  necesitamos: ["Alimento", "Mantas", "Correas", "Comederos"],
+  necesitamos: ["Alimento", "Pipetas para pulgas y garrapatas", "Curabicheras"],
 };
 
 export const CAMPANA_MESSAGES = {
@@ -29,6 +29,8 @@ export const CAMPANA_MESSAGES = {
     "Hola! Quiero acercar una donación para Unidos por Ellos. ¿Dónde y cuándo la puedo llevar?",
   aporte:
     "Hola! Hice un aporte para Unidos por Ellos. Te paso el comprobante:",
+  consulta:
+    "Hola! Antes de donar para Unidos por Ellos, quería hacerles una consulta:",
 };
 
 export const CAMPANA_SHARE_TEXT =

@@ -13,7 +13,7 @@ import { SITE, SOCIAL } from "@/lib/constants";
 import { CAMPANA, RIO, VIDEO_PERROS, VIDEO_TN } from "@/lib/campana";
 
 const TITLE = "Unidos por Ellos — Donaciones para las mascotas de Corrientes";
-const DESCRIPTION = `Campaña solidaria de Entre Canes por las inundaciones en Corrientes. Juntamos alimento, mantas, correas y comederos, y el ${CAMPANA.salida} los llevamos. Sumate con una donación, un aporte o compartiendo.`;
+const DESCRIPTION = `Campaña solidaria de Entre Canes por las inundaciones en Corrientes. Juntamos alimento, pipetas para pulgas y garrapatas, y curabicheras. El ${CAMPANA.salida} los llevamos. Sumate con una donación, un aporte o compartiendo.`;
 const OG_IMAGE = {
   url: "/campana/og.jpg",
   width: 1200,
@@ -49,7 +49,7 @@ const altura = (m: number) =>
 const RECORRIDO = [
   {
     title: "Juntamos",
-    copy: "Recibimos el alimento, las mantas y todo lo que nos acerquen, y mostramos lo que se va sumando.",
+    copy: "Recibimos el alimento, las pipetas, el curabicheras y todo lo que nos acerquen, y mostramos lo que se va sumando.",
   },
   {
     title: `Salimos el ${CAMPANA.salida}`,
@@ -81,7 +81,8 @@ export default function UnidosPorEllosPage() {
                 luchando por sobrevivir a las inundaciones.
               </p>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
-                Estamos juntando alimento, mantas, correas y comederos. El{" "}
+                Estamos juntando alimento, pipetas para pulgas y garrapatas, y
+                curabicheras. El{" "}
                 <strong className="font-semibold text-white">
                   {CAMPANA.salida}
                 </strong>{" "}
@@ -225,7 +226,7 @@ export default function UnidosPorEllosPage() {
             <div className="flex flex-col rounded-3xl bg-brand-ink p-7 text-white sm:p-10 lg:col-span-5">
               <Package className="h-7 w-7 text-brand-amber" />
               <h3 className="mt-5 text-display-md">Acercá una donación</h3>
-              <ul className="mt-5 grid grid-cols-2 gap-x-6 text-base sm:text-lg">
+              <ul className="mt-5 text-base sm:text-lg">
                 {CAMPANA.necesitamos.map((n) => (
                   <li key={n} className="border-t border-white/15 py-3">
                     {n}
@@ -282,8 +283,65 @@ export default function UnidosPorEllosPage() {
         </Container>
       </section>
 
-      {/* El recorrido */}
+      {/* Para comprobar antes de donar */}
       <section className="section bg-white">
+        <Container size="wide">
+          <h2 className="text-display-lg text-brand-ink">
+            Antes de donar, comprobalo vos.
+          </h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            <div className="border-t-2 border-brand-ink pt-5">
+              <h3 className="text-lg font-semibold text-brand-ink">
+                La cuenta es de quien viaja
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-brand-slate">
+                Antes de confirmar, tu banco o billetera te muestra el titular.
+                Tiene que decir {CAMPANA.cuenta.titular}. Si ves otro nombre u
+                otro alias, no transfieras y avisanos.
+              </p>
+            </div>
+            <div className="border-t-2 border-brand-ink pt-5">
+              <h3 className="text-lg font-semibold text-brand-ink">
+                Sabés quiénes somos
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-brand-slate">
+                {SITE.name} es una escuela canina. En{" "}
+                <a
+                  href={SOCIAL.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkFuente}
+                >
+                  nuestro Instagram
+                </a>{" "}
+                podés ver el trabajo de todos los días y las reseñas de las
+                familias.
+              </p>
+            </div>
+            <div className="border-t-2 border-brand-ink pt-5">
+              <h3 className="text-lg font-semibold text-brand-ink">
+                Te respondemos
+              </h3>
+              <p className="mt-2 text-base leading-relaxed text-brand-slate">
+                Si algo no te cierra, preguntanos por WhatsApp antes de donar.
+                Es el mismo número con el que atendemos en la escuela.
+              </p>
+              <CampanaWhatsAppButton
+                message="consulta"
+                source="campana-consulta"
+                variant="ghost"
+                className="mt-4"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Hacer una consulta
+              </CampanaWhatsAppButton>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* El recorrido */}
+      <section className="section border-t border-brand-line bg-white">
         <Container size="wide">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -291,7 +349,7 @@ export default function UnidosPorEllosPage() {
                 “Yo llevo el alimento y me encargo de hacerlo llegar.”
               </blockquote>
               <p className="mt-4 text-base text-brand-slate">
-                Agustín, de Entre Canes
+                {CAMPANA.cuenta.titular}, de {SITE.name}
               </p>
             </div>
             <div className="lg:col-span-7">

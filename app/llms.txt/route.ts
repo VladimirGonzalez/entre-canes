@@ -74,7 +74,7 @@ export function GET() {
     ...GROOMING_FAQ.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
     "## Otras páginas",
     "",
-    `- [${CAMPANA.name}](${u}${CAMPANA.path}): campaña solidaria por las inundaciones en ${CAMPANA.destino}. Reúne alimento, mantas, correas y comederos para las mascotas afectadas; el primer viaje sale el ${CAMPANA.salida}. Alias para aportes: ${CAMPANA.cuenta.alias} (titular: ${CAMPANA.cuenta.titular}).`,
+    `- [${CAMPANA.name}](${u}${CAMPANA.path}): campaña solidaria por las inundaciones en ${CAMPANA.destino}. Reúne alimento, pipetas para pulgas y garrapatas, y curabicheras para las mascotas afectadas; el primer viaje sale el ${CAMPANA.salida}. Alias para aportes: ${CAMPANA.cuenta.alias} (titular: ${CAMPANA.cuenta.titular}).`,
     `- [Resultados y casos](${u}/resultados)`,
     `- [Sobre nosotros](${u}/sobre-nosotros)`,
     `- [Contacto](${u}/contacto)`,
