@@ -31,6 +31,8 @@ export const CAMPANA_MESSAGES = {
     "Hola! Hice un aporte para Unidos por Ellos. Te paso el comprobante:",
   consulta:
     "Hola! Antes de donar para Unidos por Ellos, quería hacerles una consulta:",
+  punto:
+    "Hola! Quiero sumarme como punto de recolección de Unidos por Ellos. Mi local o espacio está en:",
 };
 
 export const CAMPANA_SHARE_TEXT =

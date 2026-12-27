@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, HandCoins, Instagram, MessageCircle, Package, Share2 } from "lucide-react";
+import { ArrowDown, HandCoins, Instagram, MessageCircle, Package, Share2, Store } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import {
@@ -306,6 +306,29 @@ export default function UnidosPorEllosPage() {
                 />
               </div>
             </div>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-6 rounded-3xl border border-brand-line bg-white p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div className="max-w-2xl">
+              <Store className="h-7 w-7 text-brand-amberDark" />
+              <h3 className="mt-5 text-display-md text-brand-ink">
+                ¿Tenés un pet shop o una veterinaria?
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-brand-slate sm:text-lg">
+                Sumate como punto de recolección: recibís las donaciones de tus
+                clientes y vecinos, y nosotros pasamos a buscarlas antes del{" "}
+                {CAMPANA.salida}. Si sos educador canino o trabajás con
+                animales, también podés ser parte.
+              </p>
+            </div>
+            <CampanaWhatsAppButton
+              message="punto"
+              source="campana-punto-recoleccion"
+              className="w-full shrink-0 sm:w-auto sm:self-start lg:self-center"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Ser punto de recolección
+            </CampanaWhatsAppButton>
           </div>
 
           <div className="mt-12 grid gap-4 border-t-2 border-brand-ink pt-6 lg:grid-cols-12 lg:gap-6">
