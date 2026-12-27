@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowDown, HandCoins, Instagram, MessageCircle, Package, Share2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -57,7 +58,22 @@ const RECORRIDO = [
   },
   {
     title: "Entregamos",
-    copy: "Filmamos la entrega para que veas a dónde llegó lo que diste.",
+    copy: "Lo reciben los refugios y las familias de la zona afectada. Filmamos la entrega para que veas a dónde llegó lo que diste.",
+  },
+];
+
+const USO_DE_LA_PLATA = [
+  {
+    title: "Alimento, pipetas y curabicheras",
+    copy: "Es lo que cargamos antes de salir, junto con las donaciones que nos acercan.",
+  },
+  {
+    title: "Más alimento, comprado allá",
+    copy: "En nuestro vehículo entran hasta 300 kg de alimento. Cuando lleguemos, compramos más en las zonas aledañas.",
+  },
+  {
+    title: "Combustible y peajes",
+    copy: "De Bella Vista, en Buenos Aires, a Paso de la Patria hay más de 900 km y unas 12 horas de ruta. Ida y vuelta, más de 1.800 km.",
   },
 ];
 
@@ -255,7 +271,8 @@ export default function UnidosPorEllosPage() {
                 Hacé un aporte económico
               </h3>
               <p className="mt-3 text-base leading-relaxed text-brand-slate">
-                Transferí el monto que puedas. Cada aporte llega a destino.
+                Transferí el monto que puedas. Es para comprar lo que
+                llevamos y cubrir el viaje.
               </p>
               <div className="mt-8 lg:mt-auto lg:pt-8">
                 <CampanaAlias />
@@ -279,6 +296,25 @@ export default function UnidosPorEllosPage() {
                 />
               </div>
             </div>
+          </div>
+
+          <div className="mt-12 grid gap-4 border-t-2 border-brand-ink pt-6 lg:grid-cols-12 lg:gap-6">
+            <h3 className="text-display-md text-brand-ink lg:col-span-5">
+              En qué se usa la plata
+            </h3>
+            <dl className="max-w-2xl text-base leading-relaxed text-brand-slate lg:col-span-7">
+              {USO_DE_LA_PLATA.map((x) => (
+                <div
+                  key={x.title}
+                  className="border-t border-brand-line py-5 first:border-t-0 first:pt-0"
+                >
+                  <dt className="text-lg font-semibold text-brand-ink">
+                    {x.title}
+                  </dt>
+                  <dd className="mt-1">{x.copy}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
@@ -351,12 +387,25 @@ export default function UnidosPorEllosPage() {
               <p className="mt-4 text-base text-brand-slate">
                 {CAMPANA.cuenta.titular}, de {SITE.name}
               </p>
+              <figure className="mt-8 max-w-xl">
+                <Image
+                  src="/campana/recorrido.webp"
+                  alt="Mapa del recorrido en auto entre Bella Vista, Buenos Aires, y Paso de la Patria, Corrientes: 958 km y 11 horas 55 minutos"
+                  width={697}
+                  height={560}
+                  sizes="(min-width: 1024px) 40vw, 90vw"
+                  className="h-auto w-full rounded-3xl"
+                />
+                <figcaption className="mt-3 text-xs leading-relaxed text-brand-slate">
+                  El viaje entre Bella Vista, Buenos Aires, y Paso de la Patria,
+                  Corrientes: 958 km de ida y otros tantos de vuelta.
+                </figcaption>
+              </figure>
             </div>
             <div className="lg:col-span-7">
               <p className="max-w-xl text-base leading-relaxed text-brand-slate sm:text-lg">
                 Vamos a mostrar todo el proceso, desde la recolección hasta la
-                entrega, porque queremos que sepas que cada aporte llega a
-                destino.
+                entrega, porque queremos que sepas a dónde va cada aporte.
               </p>
               <ol className="mt-8 max-w-xl">
                 {RECORRIDO.map((p, i) => (
@@ -397,7 +446,9 @@ export default function UnidosPorEllosPage() {
         <Container size="wide" className="py-14 sm:py-20">
           <h2 className="max-w-3xl text-display-xl">Hoy ellos nos necesitan.</h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-            Demostremos que, cuando nos unimos, podemos hacer la diferencia.
+            Formá parte de esta comunidad y sumate: sos importante para hacer un
+            cambio y ayudar a muchas vidas. Demostremos que, cuando nos unimos,
+            podemos hacer la diferencia.
           </p>
           <CampanaWhatsAppButton
             message="general"
