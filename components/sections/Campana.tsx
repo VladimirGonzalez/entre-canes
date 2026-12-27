@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Check, Copy, Play, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,7 @@ import {
   CAMPANA,
   CAMPANA_MESSAGES,
   CAMPANA_SHARE_TEXT,
+  VIDEO_AGUSTIN,
   VIDEO_PERROS,
   VIDEO_TN,
   campanaWhatsAppLink,
@@ -166,9 +167,61 @@ export function CampanaShareButton({
 const FRAME =
   "relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden rounded-3xl bg-brand-ink";
 
+/** Video principal: arranca con sonido cuando la persona toca el botón. */
+export function VideoAgustin() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [empezo, setEmpezo] = useState(false);
+
+  return (
+    <div className={cn(
+        FRAME,
+        "max-w-[min(360px,38svh)] ring-1 ring-white/15 lg:max-w-[min(360px,45svh)]"
+      )}>
+      <video
+        ref={video}
+        className="h-full w-full object-cover"
+        controls={empezo}
+        playsInline
+        preload="none"
+        poster={VIDEO_AGUSTIN.poster}
+        aria-label="Agustín, de Entre Canes, cuenta la campaña Unidos por Ellos"
+        onPlay={(e) => {
+          setEmpezo(true);
+          if (e.currentTarget.currentTime < 1)
+            trackEvent("campana_video_play", { video: "agustin" });
+        }}
+      >
+        <source src={VIDEO_AGUSTIN.src} type="video/mp4" />
+      </video>
+      {!empezo && (
+        <button
+          type="button"
+          onClick={() => {
+            setEmpezo(true);
+            video.current?.focus();
+            // Si el navegador no lo deja arrancar, quedan los controles a mano.
+            video.current?.play().catch(() => {});
+          }}
+          className="group absolute inset-0 flex items-end p-4"
+        >
+          <span className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-brand-ink shadow-card transition-transform duration-300 group-hover:scale-105">
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-amber">
+              <Play className="ml-0.5 h-5 w-5 fill-current" />
+            </span>
+            Escuchá a Agustín
+            <span className="font-normal tabular-nums text-brand-slate">
+              {VIDEO_AGUSTIN.duracion}
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 export function VideoTN() {
   return (
-    <div className={cn(FRAME, "ring-1 ring-white/15")}>
+    <div className={FRAME}>
       <video
         className="h-full w-full object-cover"
         controls

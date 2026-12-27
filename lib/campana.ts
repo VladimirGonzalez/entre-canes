@@ -45,6 +45,13 @@ export const campanaWhatsAppLink = (
   message: keyof typeof CAMPANA_MESSAGES = "general"
 ) => buildWhatsAppLink(CAMPANA_MESSAGES[message]);
 
+/** Agustín cuenta la campaña. Trae los subtítulos grabados en la imagen */
+export const VIDEO_AGUSTIN = {
+  src: "/campana/agustin.mp4",
+  poster: "/campana/agustin.webp",
+  duracion: "1:21",
+};
+
 /** Video propio del servidor: TN autorizó su uso para esta campaña */
 export const VIDEO_TN = {
   src: "/campana/corrientes-tn.mp4",

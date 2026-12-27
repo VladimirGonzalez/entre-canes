@@ -7,6 +7,7 @@ import {
   CampanaAlias,
   CampanaShareButton,
   CampanaWhatsAppButton,
+  VideoAgustin,
   VideoPerros,
   VideoTN,
 } from "@/components/sections/Campana";
@@ -85,14 +86,22 @@ export default function UnidosPorEllosPage() {
     <>
       {/* Portada */}
       <section className="bg-brand-ink text-white">
-        <Container size="wide" className="py-12 sm:py-16 lg:py-20">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-            <div className="lg:col-span-7">
+        <Container size="wide" className="pb-12 pt-8 sm:py-16 lg:py-20">
+          {/* En el celular el video va entre el título y el texto */}
+          <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-6">
+            <div className="lg:col-span-7 lg:self-end">
               <p className="text-sm font-medium text-brand-amberLight">
                 Campaña solidaria por las inundaciones en {CAMPANA.destino}
               </p>
               <h1 className="mt-4 text-display-2xl">{CAMPANA.name}</h1>
-              <p className="mt-6 max-w-xl text-xl leading-relaxed text-white/90 sm:text-2xl sm:leading-relaxed">
+            </div>
+
+            <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
+              <VideoAgustin />
+            </div>
+
+            <div className="lg:col-span-7 lg:self-start">
+              <p className="max-w-xl text-xl leading-relaxed text-white/90 sm:text-2xl sm:leading-relaxed">
                 Mientras vos estás tranquilo en tu casa, cientos de perros están
                 luchando por sobrevivir a las inundaciones.
               </p>
@@ -115,22 +124,6 @@ export default function UnidosPorEllosPage() {
                 />
               </div>
             </div>
-
-            <figure className="lg:col-span-5">
-              <VideoTN />
-              <figcaption className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-white/60">
-                Paso de la Patria, Corrientes.{" "}
-                <a
-                  href={VIDEO_TN.source}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-white"
-                >
-                  Video de TN Todo Noticias
-                </a>
-                , 26 de diciembre.
-              </figcaption>
-            </figure>
           </div>
         </Container>
       </section>
@@ -138,7 +131,7 @@ export default function UnidosPorEllosPage() {
       {/* Qué está pasando */}
       <section className="section bg-white">
         <Container size="wide">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">
               <h2 className="max-w-xl text-display-lg text-brand-ink">
                 Se quedaron sin alimento, sin refugio y sin cuidados.
@@ -155,60 +148,77 @@ export default function UnidosPorEllosPage() {
                   queremos hacer algo concreto.
                 </p>
               </div>
-
-              <figure className="mt-10 max-w-xl">
-                <div className="relative h-72 border-l-2 border-brand-ink bg-brand-paper">
-                  <div
-                    className="absolute inset-x-0 bottom-0 border-t-2 border-brand-amberDark bg-brand-amber/25"
-                    style={{ height: altura(RIO.actual.m) }}
-                  />
-                  <p
-                    className="absolute inset-x-0 flex items-baseline justify-between gap-3 px-4 pb-1"
-                    style={{ bottom: altura(RIO.actual.m) }}
-                  >
-                    <span className="text-sm font-semibold text-brand-ink">
-                      {RIO.actual.label}
-                    </span>
-                    <span className="text-lg font-semibold tabular-nums text-brand-ink">
-                      {metros(RIO.actual.m)}
-                    </span>
-                  </p>
-                  {RIO.marcas.map((x) => (
-                    <p
-                      key={x.m}
-                      className="absolute inset-x-0 flex translate-y-full justify-between gap-3 border-t border-dashed border-brand-ink/50 px-4 pt-1 text-sm text-brand-ink"
-                      style={{ bottom: altura(x.m) }}
-                    >
-                      <span>{x.label}</span>
-                      <span className="tabular-nums">{metros(x.m)}</span>
-                    </p>
-                  ))}
-                </div>
-                <figcaption className="mt-3 text-xs leading-relaxed text-brand-slate">
-                  Altura del río Paraná en Paso de la Patria. Fuentes:{" "}
-                  <a
-                    href={VIDEO_TN.source}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkFuente}
-                  >
-                    TN
-                  </a>{" "}
-                  y{" "}
-                  <a
-                    href="https://primerapagina.info/informacion-general/corrientes--vecinos-rescatan-animales-mientras-la-crecida-desborda-las-defensas_a6b2fc81781a76202173f203f"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={linkFuente}
-                  >
-                    Primera Página
-                  </a>
-                  , con datos del municipio del 21 y el 23 de diciembre.
-                </figcaption>
-              </figure>
             </div>
 
-            <figure className="lg:col-span-5">
+            <figure className="max-w-xl lg:col-span-5">
+              <div className="relative h-72 border-l-2 border-brand-ink bg-brand-paper">
+                <div
+                  className="absolute inset-x-0 bottom-0 border-t-2 border-brand-amberDark bg-brand-amber/25"
+                  style={{ height: altura(RIO.actual.m) }}
+                />
+                <p
+                  className="absolute inset-x-0 flex items-baseline justify-between gap-3 px-4 pb-1"
+                  style={{ bottom: altura(RIO.actual.m) }}
+                >
+                  <span className="text-sm font-semibold text-brand-ink">
+                    {RIO.actual.label}
+                  </span>
+                  <span className="text-lg font-semibold tabular-nums text-brand-ink">
+                    {metros(RIO.actual.m)}
+                  </span>
+                </p>
+                {RIO.marcas.map((x) => (
+                  <p
+                    key={x.m}
+                    className="absolute inset-x-0 flex translate-y-full justify-between gap-3 border-t border-dashed border-brand-ink/50 px-4 pt-1 text-sm text-brand-ink"
+                    style={{ bottom: altura(x.m) }}
+                  >
+                    <span>{x.label}</span>
+                    <span className="tabular-nums">{metros(x.m)}</span>
+                  </p>
+                ))}
+              </div>
+              <figcaption className="mt-3 text-xs leading-relaxed text-brand-slate">
+                Altura del río Paraná en Paso de la Patria. Fuentes:{" "}
+                <a
+                  href={VIDEO_TN.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkFuente}
+                >
+                  TN
+                </a>{" "}
+                y{" "}
+                <a
+                  href="https://primerapagina.info/informacion-general/corrientes--vecinos-rescatan-animales-mientras-la-crecida-desborda-las-defensas_a6b2fc81781a76202173f203f"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkFuente}
+                >
+                  Primera Página
+                </a>
+                , con datos del municipio del 21 y el 23 de diciembre.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-10 sm:flex-row sm:justify-center sm:gap-8 lg:mt-16 lg:gap-16">
+            <figure className="w-full sm:max-w-[320px]">
+              <VideoTN />
+              <figcaption className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-brand-slate">
+                Paso de la Patria, Corrientes.{" "}
+                <a
+                  href={VIDEO_TN.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkFuente}
+                >
+                  Video de TN Todo Noticias
+                </a>
+                , 26 de diciembre.
+              </figcaption>
+            </figure>
+            <figure className="w-full sm:max-w-[320px]">
               <VideoPerros />
               <figcaption className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-brand-slate">
                 Prefectura rescata en lancha a una manada de perros en Paso de la
