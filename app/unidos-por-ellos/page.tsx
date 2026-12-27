@@ -5,9 +5,10 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import {
   CampanaAlias,
+  CampanaFranja,
   CampanaShareButton,
   CampanaWhatsAppButton,
-  VideoAgustin,
+  PortadaMedia,
   VideoPerros,
   VideoTN,
 } from "@/components/sections/Campana";
@@ -84,47 +85,58 @@ const linkFuente =
 export default function UnidosPorEllosPage() {
   return (
     <>
-      {/* Portada */}
-      <section className="bg-brand-ink text-white">
-        <Container size="wide" className="pb-12 pt-8 sm:py-16 lg:py-20">
-          {/* En el celular el video va entre el título y el texto */}
-          <div className="grid gap-y-6 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-6">
-            <div className="lg:col-span-7 lg:self-end">
-              <p className="text-sm font-medium text-brand-amberLight">
-                Campaña solidaria por las inundaciones en {CAMPANA.destino}
-              </p>
-              <h1 className="mt-4 text-display-2xl">{CAMPANA.name}</h1>
-            </div>
-
-            <div className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:self-center">
-              <VideoAgustin />
-            </div>
-
-            <div className="lg:col-span-7 lg:self-start">
-              <p className="max-w-xl text-xl leading-relaxed text-white/90 sm:text-2xl sm:leading-relaxed">
-                Mientras vos estás tranquilo en tu casa, cientos de perros están
-                luchando por sobrevivir a las inundaciones.
-              </p>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75">
-                Estamos juntando alimento, pipetas para pulgas y garrapatas, y
-                curabicheras. El{" "}
-                <strong className="font-semibold text-white">
-                  {CAMPANA.salida}
-                </strong>{" "}
-                Agustín sale para {CAMPANA.destino} a llevarlos.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="#como-ayudar" variant="amber" size="lg">
-                  Quiero ayudar
-                  <ArrowDown className="h-5 w-5" />
-                </Button>
-                <CampanaShareButton
-                  source="campana-hero"
-                  className="border-white/20 bg-white/5 text-white hover:border-white hover:bg-white/10"
-                />
-              </div>
-            </div>
+      {/* Portada: el texto a la izquierda; Agustín y los perros llegan hasta el borde */}
+      <section className="bg-brand-ink text-white [container-type:inline-size] lg:grid lg:h-[clamp(520px,calc(100svh-210px),760px)] lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="px-4 pb-8 pt-8 sm:px-6 lg:self-center lg:py-10 lg:pl-[max(2rem,calc((100cqw-80rem)/2+2rem))] lg:pr-10 xl:pr-14">
+          <p className="text-sm font-medium text-brand-amberLight">
+            Campaña solidaria por las inundaciones en {CAMPANA.destino}
+          </p>
+          <h1 className="mt-3 text-display-2xl lg:mt-4 lg:text-[clamp(3.5rem,6.4vw,6.5rem)] lg:leading-[0.95]">
+            Unidos <span className="lg:block">por Ellos</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90 lg:mt-7 lg:text-xl lg:leading-relaxed">
+            Mientras vos estás tranquilo en tu casa, cientos de perros están
+            luchando por sobrevivir a las inundaciones.
+          </p>
+          <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
+            <Button href="#como-ayudar" variant="amber" size="lg">
+              Quiero ayudar
+              <ArrowDown className="h-5 w-5" />
+            </Button>
+            <CampanaShareButton
+              source="campana-hero"
+              label="Compartir"
+              className="border-white/20 bg-white/5 text-white hover:border-white hover:bg-white/10"
+            />
           </div>
+        </div>
+
+        <PortadaMedia className="lg:h-[clamp(520px,calc(100svh-210px),760px)] lg:w-[min(56vw,980px)]" />
+
+        <div className="grid grid-cols-2 gap-3 px-4 py-5 sm:flex sm:px-6 lg:hidden">
+          <Button
+            href="#como-ayudar"
+            variant="amber"
+            size="lg"
+            className="whitespace-nowrap px-3 sm:px-6"
+          >
+            Quiero ayudar
+          </Button>
+          <CampanaShareButton
+            source="campana-hero"
+            label="Compartir"
+            className="whitespace-nowrap border-white/20 bg-white/5 px-3 text-white hover:border-white hover:bg-white/10 sm:px-6"
+          />
+        </div>
+      </section>
+
+      {/* Cuándo sale y cómo ayudar, sin tener que bajar */}
+      <section
+        aria-label="Fecha de salida y cómo ayudar"
+        className="bg-brand-amber text-brand-ink"
+      >
+        <Container size="wide">
+          <CampanaFranja />
         </Container>
       </section>
 

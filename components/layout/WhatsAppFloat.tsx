@@ -27,10 +27,23 @@ export function WhatsAppFloat() {
     return () => clearTimeout(t);
   }, [hintDismissed]);
 
+  // En la campaña, el botón aparece después de la portada para no tapar la
+  // franja con el alias, que ya tiene su link a WhatsApp.
+  const [pasoPortada, setPasoPortada] = useState(false);
+  useEffect(() => {
+    if (!campana) return;
+    const medir = () => setPasoPortada(window.scrollY > window.innerHeight * 0.8);
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => window.removeEventListener("scroll", medir);
+  }, [campana]);
+
+  if (campana && !pasoPortada) return null;
+
   return (
     <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
       <AnimatePresence>
-        {showHint && (
+        {showHint && !campana && (
           <motion.div
             key="hint"
             initial={{ opacity: 0, x: 12, y: 6 }}
@@ -50,16 +63,12 @@ export function WhatsAppFloat() {
               <X className="h-3 w-3" />
             </button>
             <p className="font-medium text-brand-ink">
-              {campana
-                ? "¿Querés dar una mano?"
-                : groomingMessage
+              {groomingMessage
                 ? "¿Le toca baño a tu perro?"
                 : "¿Necesitás ayuda con tu perro?"}
             </p>
             <p className="mt-1 text-brand-slate">
-              {campana
-                ? "Escribinos y coordinamos tu donación."
-                : groomingMessage
+              {groomingMessage
                 ? "Pedí tu turno por WhatsApp. Te pasamos el valor antes de confirmar."
                 : "Escribinos por WhatsApp. Respondemos en menos de 1 hora."}
             </p>

@@ -15,6 +15,8 @@ export const CAMPANA = {
   url: `${SITE.url}/unidos-por-ellos`,
   destino: "Corrientes",
   salida: "10 de enero",
+  /** La misma fecha, para la cuenta regresiva de la portada */
+  salidaISO: "2027-01-10",
   cuenta: {
     alias: "ENTRECANES1",
     titular: "Agustín Ángel Fernández",
@@ -50,7 +52,7 @@ export const campanaWhatsAppLink = (
 /** Agustín cuenta la campaña. Trae los subtítulos grabados en la imagen */
 export const VIDEO_AGUSTIN = {
   src: "/campana/agustin.mp4",
-  poster: "/campana/agustin.webp",
+  poster: "/campana/agustin-portada.webp",
   duracion: "1:21",
 };
 
@@ -67,6 +69,13 @@ export const VIDEO_PERROS = {
   youtubeId: "uSxCrXx6C_c",
   title: "Prefectura rescata en lancha a una manada de perros en Paso de la Patria",
   source: "https://www.youtube.com/shorts/uSxCrXx6C_c",
+};
+
+/** Cuadro del mismo video, para la portada. Lleva el crédito a la vista */
+export const FOTO_RESCATE = {
+  src: "/campana/rescate.webp",
+  alt: "Perros rescatados de la inundación, a salvo arriba de una lancha en Paso de la Patria",
+  credito: "Imagen: Prefectura Naval, vía Canal 26",
 };
 
 /** Altura del río Paraná en Paso de la Patria, en metros */
