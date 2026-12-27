@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
-import { Check, Copy, Play, Share2 } from "lucide-react";
+import { Check, Copy, Play } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import {
   CAMPANA,
   CAMPANA_MESSAGES,
-  CAMPANA_SHARE_TEXT,
   FOTO_RESCATE,
   VIDEO_AGUSTIN,
   VIDEO_PERROS,
@@ -117,58 +116,6 @@ export function CampanaAlias() {
         Mandanos el comprobante
       </a>
     </div>
-  );
-}
-
-/** Menú de compartir del celular; donde no existe, copia el link. */
-export function CampanaShareButton({
-  source,
-  label = "Compartir la campaña",
-  className,
-}: {
-  source: string;
-  label?: string;
-  className?: string;
-}) {
-  const [copiado, setCopiado] = useState(false);
-
-  const compartir = async () => {
-    trackEvent("campana_compartir", { source });
-    const data = {
-      title: CAMPANA.name,
-      text: CAMPANA_SHARE_TEXT,
-      url: CAMPANA.url,
-    };
-    try {
-      if (navigator.share) {
-        await navigator.share(data);
-        return;
-      }
-      await navigator.clipboard.writeText(`${data.text} ${data.url}`);
-      setCopiado(true);
-      setTimeout(() => setCopiado(false), 2500);
-    } catch (err) {
-      // Cerró el menú sin compartir: no hay nada que avisar.
-      if (err instanceof DOMException && err.name === "AbortError") return;
-      window.open(
-        `https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`,
-        "_blank",
-        "noopener"
-      );
-    }
-  };
-
-  return (
-    <Button
-      onClick={compartir}
-      variant="ghost"
-      size="lg"
-      className={className}
-      aria-live="polite"
-    >
-      {copiado ? <Check className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
-      {copiado ? "Link copiado" : label}
-    </Button>
   );
 }
 

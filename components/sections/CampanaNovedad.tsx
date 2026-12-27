@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { CAMPANA, VIDEO_AGUSTIN } from "@/lib/campana";
+import { CampanaShareButton } from "@/components/sections/CampanaCompartir";
 import { useCuentaCampana } from "@/lib/useCuentaCampana";
 
 /**
@@ -40,10 +41,10 @@ export function CampanaBarra() {
           alt=""
           width={40}
           height={40}
-          className="h-10 w-10 shrink-0 rounded-full object-cover max-[374px]:hidden object-[50%_25%]"
+          className="h-10 w-10 shrink-0 rounded-full object-cover object-[50%_25%] max-sm:hidden"
         />
         <p className="min-w-0 flex-1 text-sm leading-tight lg:flex lg:items-baseline lg:gap-4 lg:text-base">
-          <span className="block text-[13px] font-semibold min-[390px]:text-sm lg:text-base">
+          <span className="block text-[12.5px] font-semibold min-[375px]:text-[13px] min-[390px]:text-sm lg:text-base">
             Ayudá a los perros de {CAMPANA.destino}
           </span>
           <span className="mt-0.5 block text-xs tabular-nums text-white/80 lg:text-sm">
@@ -59,6 +60,12 @@ export function CampanaBarra() {
         >
           Donar
         </Link>
+        <CampanaShareButton
+          source="inicio-barra"
+          label="Compartir la campaña"
+          soloIcono
+          className="-ml-1 h-10 w-10 shrink-0 border-white/25 bg-white/5 !p-0 text-white hover:border-white hover:bg-white/10"
+        />
       </Container>
     </aside>
   );
@@ -155,6 +162,11 @@ export function CampanaNovedad() {
             Quiero ayudar
             <ArrowRight className="h-4 w-4 shrink-0" />
           </Link>
+          <CampanaShareButton
+            source="inicio-tarjeta"
+            label="Compartir"
+            className="mt-2 w-full whitespace-nowrap border-white/25 bg-white/5 !px-3 !py-3 text-sm text-white hover:border-white hover:bg-white/10 sm:text-base lg:text-sm xl:text-base"
+          />
         </div>
       </div>
     </section>

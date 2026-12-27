@@ -101,10 +101,14 @@ export type NavItem = {
   description?: string;
   whatsappMessage?: string;
   children?: NavItem[];
+  /** Lleva un corazón al lado, para que se distinga del resto */
+  destacado?: boolean;
 };
 
 const ALL_NAVIGATION: NavItem[] = [
   { label: "Inicio", href: "/" },
+  // Mientras dure la campaña (datos en lib/campana.ts)
+  { label: "Campaña", href: "/unidos-por-ellos", destacado: true },
   { label: "Servicios", href: "/servicios" },
   { label: "Peluquería", href: "/peluqueria" },
   {

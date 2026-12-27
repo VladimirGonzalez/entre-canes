@@ -11,6 +11,7 @@ import {
   MessageCircle,
   ChevronDown,
   ArrowRight,
+  Heart,
 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -195,6 +196,18 @@ export function Header() {
   );
 }
 
+function Corazon({ className }: { className?: string }) {
+  return (
+    <Heart
+      aria-hidden
+      className={cn(
+        "-mt-0.5 inline-block fill-brand-amber text-brand-amber",
+        className
+      )}
+    />
+  );
+}
+
 /* ----------------------------- Desktop -------------------------- */
 
 function DesktopLink({
@@ -210,10 +223,13 @@ function DesktopLink({
     <Link
       href={item.href}
       className={cn(
-        "whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3",
-        active ? "text-brand-ink" : "text-brand-slate hover:text-brand-ink"
+        "whitespace-nowrap rounded-full px-1 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm",
+        active || item.destacado
+          ? "text-brand-ink"
+          : "text-brand-slate hover:text-brand-ink"
       )}
     >
+      {item.destacado && <Corazon className="mr-1 h-3.5 w-3.5" />}
       {item.label}
       {active && (
         <motion.span
@@ -256,7 +272,7 @@ function DesktopDropdown({
         href={item.href}
         onClick={() => setIsOpen(false)}
         className={cn(
-          "flex items-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3",
+          "flex items-center gap-1 whitespace-nowrap rounded-full px-1 py-2 text-[13px] font-medium transition-colors xl:px-3 xl:text-sm",
           active ? "text-brand-ink" : "text-brand-slate hover:text-brand-ink"
         )}
         aria-haspopup="menu"
@@ -389,10 +405,15 @@ function MobileLink({
         "flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors",
         active
           ? "bg-brand-paper text-brand-ink"
+          : item.destacado
+          ? "text-brand-ink hover:bg-brand-paper"
           : "text-brand-slate hover:bg-brand-paper hover:text-brand-ink"
       )}
     >
-      {item.label}
+      <span>
+        {item.destacado && <Corazon className="mr-2 h-4 w-4" />}
+        {item.label}
+      </span>
       <span className="text-brand-amber">→</span>
     </Link>
   );

@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/Button";
 import {
   CampanaAlias,
   CampanaFranja,
-  CampanaShareButton,
   CampanaWhatsAppButton,
   PortadaMedia,
   VideoPerros,
   VideoTN,
 } from "@/components/sections/Campana";
+import { CampanaShareButton } from "@/components/sections/CampanaCompartir";
 import { SITE, SOCIAL } from "@/lib/constants";
 import { CAMPANA, RIO, VIDEO_PERROS, VIDEO_TN } from "@/lib/campana";
 
