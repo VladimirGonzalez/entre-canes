@@ -9,6 +9,8 @@ import {
   buildWhatsAppLink,
   WHATSAPP_MESSAGES,
 } from "@/lib/constants";
+import { BARRA_DESDE } from "@/components/layout/StickyMobileCTA";
+import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { groomingMessageForPath } from "@/lib/peluqueria";
 import { CAMPANA, campanaWhatsAppLink, isCampanaPath } from "@/lib/campana";
@@ -43,10 +45,25 @@ export function WhatsAppFloat() {
     return () => window.removeEventListener("scroll", medir);
   }, [campana, campanaEnPortada]);
 
+  // En celular y tablet, la barra de abajo ya tiene WhatsApp: el flotante la
+  // taparía. En la campaña conviven, porque esa barra le deja el lugar.
+  const [conBarra, setConBarra] = useState(false);
+  useEffect(() => {
+    const medir = () => setConBarra(window.scrollY > BARRA_DESDE);
+    medir();
+    window.addEventListener("scroll", medir, { passive: true });
+    return () => window.removeEventListener("scroll", medir);
+  }, []);
+
   if (campana && !pasoPortada) return null;
 
   return (
-    <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+    <div
+      className={cn(
+        "fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 transition-[opacity,visibility] duration-300 sm:bottom-6 sm:right-6",
+        conBarra && !campana && "max-lg:invisible max-lg:opacity-0"
+      )}
+    >
       <AnimatePresence>
         {showHint && !campana && (!campanaEnPortada || pasoPortada) && (
           <motion.div

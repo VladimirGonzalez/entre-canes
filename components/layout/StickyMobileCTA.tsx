@@ -13,9 +13,12 @@ import { trackEvent } from "@/lib/analytics";
 import { groomingMessageForPath } from "@/lib/peluqueria";
 import { isCampanaPath } from "@/lib/campana";
 
+/** Scroll (px) desde el que se ve la barra. Lo usa también WhatsAppFloat. */
+export const BARRA_DESDE = 600;
+
 /**
- * Sticky bar mobile-only. Aparece al pasar el primer viewport y empuja
- * el WhatsApp flotante hacia arriba via padding del body.
+ * Sticky bar mobile-only. Aparece al pasar el primer viewport. Mientras se ve,
+ * el WhatsApp flotante se esconde: la barra ya trae su propio botón.
  * Lo escondemos en pantallas grandes (lg+).
  */
 export function StickyMobileCTA() {
@@ -26,7 +29,7 @@ export function StickyMobileCTA() {
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 600);
+      setVisible(window.scrollY > BARRA_DESDE);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
